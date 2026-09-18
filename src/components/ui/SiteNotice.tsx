@@ -21,8 +21,7 @@ export function SiteNotice() {
       </strong>
       <span className="text-[13px] leading-[1.5] tracking-[-0.01em] text-ink">
         O hotel Constellare não existe — quartos, diárias e avaliações são
-        fictícios. Esta página recria um site feito na Framer como demonstração
-        de trabalho.
+        fictícios. Esta página é uma demonstração de trabalho.
       </span>
     </div>
   );
