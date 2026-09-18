@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta extraída do site de referência */
+  --color-cream: #f4f0e6;
+  --color-gold: #8c6d3f;
+  --color-ink: #57503f;
+  --color-espresso: #260e01;
+  --color-shell: #faf6f2;
+  --color-chalk: #f8f6f8;
+
+  /* Breakpoint próprio para o rodapé: só a partir daqui as quatro colunas
+     cabem com o texto em pt-BR, que é mais longo que o do original.
+     Precisa ser nomeado (e não `min-[1360px]:`) porque o Tailwind emite os
+     variantes arbitrários antes dos nomeados, e o `sm:` venceria por ordem. */
+  --breakpoint-wide: 85rem; /* 1360px */
+
+  --font-serif: var(--font-crimson), "Crimson Text", Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+
+  /* Escala tipográfica fluida (desktop = valor do site original).
+     As entrelinhas foram abertas em relação ao original porque o texto é
+     pt-BR: em Crimson Text o `Á` sobe 0.85em e o `g` desce 0.23em (mínimo
+     1.08em); em DM Sans o `Á` sobe 0.95em e o `ç` desce 0.27em (mínimo
+     1.22em). Abaixo disso o acento de uma linha encosta na linha de cima. */
+  --text-display: clamp(2.125rem, 1.15rem + 3.05vw, 3.5rem); /* 56px */
+  --text-display--line-height: 1.18;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-title: clamp(1.875rem, 1.25rem + 2vw, 3rem); /* 48px */
+  --text-title--line-height: 1.16;
+  --text-title--letter-spacing: -0.03em;
+
+  --text-lead: clamp(1.5rem, 1.25rem + 0.9vw, 2rem); /* 32px */
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: -0.03em;
+
+  --text-heading: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem); /* 28px */
+  --text-heading--line-height: 1.24;
+  --text-heading--letter-spacing: -0.03em;
+
+  --text-card: clamp(1.25rem, 1.18rem + 0.22vw, 1.375rem); /* 22px */
+  --text-card--line-height: 1.3;
+  --text-card--letter-spacing: -0.02em;
+
+  --text-body: clamp(1rem, 0.9rem + 0.25vw, 1.125rem); /* 18px */
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: -0.01em;
+
+  --text-small: 1rem;
+  --text-small--line-height: 1.6;
+  --text-small--letter-spacing: -0.01em;
+
+  --text-nav: 0.9375rem; /* 15px */
+  --text-nav--line-height: 1;
+  --text-nav--letter-spacing: -0.03em;
+}
+
+:root {
+  color-scheme: light;
+  /* gutter horizontal da página */
+  --gutter: clamp(1rem, 0.4rem + 1.8vw, 1.5rem);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* o menu fica fixo a 10px do topo com 60px de altura */
+section[id],
+div[id] {
+  scroll-margin-top: 90px;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Marca d'água tipográfica que preenche exatamente a largura do container.
+   Os divisores são a razão largura/corpo de cada palavra em Crimson Text
+   (4.4404em naturais para "Constellare", 6.6963em para "CONSTELLARE"),
+   já descontado o letter-spacing de -0.03em aplicado às 11 letras.
+   line-height/margin recortam a caixa de linha até a altura real dos glifos
+   (ascendente 0.68em, descendente 0.01em), reproduzindo o texto "fit"
+   em SVG usado no site original. */
+.wordmark-wrap {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+}
+
+.wordmark,
+.wordmark-caps {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  display: block;
+  white-space: nowrap;
+}
+
+.wordmark {
+  font-size: calc(100cqw / 4.1105);
+  line-height: 0.76;
+  margin-bottom: -0.07em;
+}
+
+.wordmark-caps {
+  font-size: calc(100cqw / 6.3663);
+  line-height: 0.72;
+  margin-bottom: -0.03em;
+}
