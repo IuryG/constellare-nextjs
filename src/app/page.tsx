@@ -1,4 +1,4 @@
-import { Nav } from "@/components/sections/Nav";
+import { TopBar } from "@/components/ui/TopBar";
 import { Hero } from "@/components/sections/Hero";
 import { Philosophy } from "@/components/sections/Philosophy";
 import { WhyStay } from "@/components/sections/WhyStay";
@@ -14,7 +14,7 @@ import { Footer } from "@/components/sections/Footer";
 export default function Home() {
   return (
     <>
-      <Nav />
+      <TopBar />
       <main className="relative w-full">
         <Hero />
         <Philosophy />

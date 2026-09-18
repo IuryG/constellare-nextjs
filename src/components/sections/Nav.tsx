@@ -23,7 +23,9 @@ export function Nav() {
       initial={reduced ? false : { opacity: 0.001, y: -85 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...springSlow, delay: 0.4 }}
-      className="fixed inset-x-0 top-[10px] z-50 flex justify-center px-[var(--gutter)]"
+      /* O `fixed` mora no cabeçalho de `page.tsx`, que agrupa este menu e o
+         aviso de portfólio. Os 10px que eram `top` viraram recuo superior. */
+      className="relative z-0 flex justify-center px-[var(--gutter)] pt-[10px]"
     >
       <nav
         aria-label={ui.mainNav}
