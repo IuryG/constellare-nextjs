@@ -4,6 +4,10 @@ Recriação de alta fidelidade (visual e de interação) do site
 `https://thoughtful-hiring-774682.framer.app`, feita em **Next.js 16 (App Router)**,
 **TypeScript**, **Tailwind CSS v4** e **Framer Motion**.
 
+**No ar:** https://constellare.vercel.app
+
+![Constellare](docs/captura.jpg)
+
 O conteúdo está em **português do Brasil** (decisão do cliente, não do original).
 Preços em US$ e o endereço em Nova York foram mantidos porque o hotel fica lá —
 localizar a moeda mudaria o significado, não a língua.
